@@ -1,0 +1,103 @@
+# Data and provenance
+
+## Contents
+
+- The exporter
+- The manifest
+- Finding a data source
+- Participant-level data
+- Adding an analysis for a slide
+
+## The exporter
+
+`scripts/export_data.py` is the only bridge between the analysis and the
+deck. It reads result tables and writes `data/aggregates.json` (and any
+other JSON the slides import), plus `data/source-manifest.json`.
+
+- Read every table through `table(name, key)`: it records the file under the
+  slide's source key, which the manifest hashes and the notes panel lists.
+  A slide's `sourceKeys` names those keys.
+- Select rows with `one(rows, **match)`, which fails unless exactly one row
+  matches, so a renamed column or a duplicated row stops the export instead
+  of silently exporting the wrong number.
+- Store estimates as `{est, lo, hi}` (`est()`), proportions as shares, and
+  round only for size, at a precision finer than any slide shows.
+- **Reproduce before you write.** When the exporter recomputes something the
+  analysis already published (group counts, a calibration histogram, a
+  median), compare and raise on a mismatch. If two tables disagree at the
+  precision shown, record it in the manifest's `discrepancies` and say which
+  one the slide uses.
+- Do not fit models or redefine statistics in the exporter: compute new
+  results in the analysis code, then export them.
+- If an export needs heavy computation (model draws on a GPU), cache it
+  under `.cache/` keyed by its parameters, and keep anything with identifiers
+  there too, never in `data/`.
+
+In a real project the exporter usually runs in the analysis's environment
+(`uv run --project <repo> python scripts/export_data.py`) with pandas;
+the template's standard-library version shows the pattern.
+
+## The manifest
+
+`data/source-manifest.json` lists, for each source file: its path, SHA-256,
+size, modification time and the source keys that read it; plus the
+generator, extraction notes (one line per non-obvious choice: which rule,
+which subset, which rounding), discrepancies, and a `participant_level`
+statement. The notes panel shows each slide's files with short hashes, so a
+number on screen can be traced while presenting.
+
+## Finding a data source
+
+Before searching, read the repository's own code and configuration for the
+path: the scripts that built the analysis's dataset usually name the raw
+source (for example a path or a `source = "…"` setting in a config file), and
+the same source tends to hold related tables (other measures recorded beside
+the ones already used). Then look there, directly, rather than searching
+whole drives.
+
+If a variable is missing for part of the data (one dataset reports only a
+total score where the others report the subscale the slide needs), say so
+before going further: list where you looked, run what is available, and ask
+for the rest. Never substitute a different variable under the same name.
+
+When matching records taken at different times (a measurement to the
+observation it describes), use the dataset's own linking keys where they
+exist, a stated time window otherwise (for example the nearest record within
+6 months), and report the gaps you accepted.
+
+## Participant-level data
+
+The default is aggregates only: counts, means, intervals, bins, quantiles.
+If the presenter asks for individual points:
+
+- export the minimum: no IDs, ages to 0.1 year, values rounded, no more
+  columns than the slide draws;
+- state it in the manifest's `participant_level` and in the README;
+- add every identifier format to `FORBIDDEN` in `src/plan.js` so the checks
+  scan the built file;
+- tell the user to check the data use agreements before sharing the HTML.
+
+## Adding an analysis for a slide
+
+When a slide needs a result the analysis doesn't have yet:
+
+1. **Write the specification first**, in the analysis's own plan document
+   (a roadmap, protocol or preregistration), marked post hoc, with the date:
+   what is computed, on whom, how, which estimands, and the reading rule if
+   the result will be read as support or not. Write it before running
+   anything.
+2. **Implement it in the analysis code** as its own stage, with checks that
+   reproduce existing numbers (the unchanged controls give the saved scores;
+   a new curve agrees with an older estimate within Monte Carlo error) and
+   unit tests for new functions.
+3. **Run it**, check the GPU first for GPU work, in the background for long
+   jobs; cache expensive intermediate results keyed by their parameters.
+4. **Record the results** in the analysis's findings document: the numbers
+   with intervals, what they establish, and what they don't.
+5. **Then export and plot.** The slide's provenance names the new tables
+   and says "post hoc"; the notes say when the analysis was added.
+
+If the user changes the definition midway (a different summary statistic,
+a different set of bins), update the
+specification to say what changed and why, remove the superseded outputs, and
+keep only the current version on the slides.

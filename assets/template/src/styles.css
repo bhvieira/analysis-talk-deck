@@ -1,0 +1,228 @@
+/* Visual system. Fonts are injected by scripts/build.mjs. Colours match C in
+   src/figures.js: one colour per group, the same on every slide. */
+:root {
+  --bg: #FAFAF8;
+  --text: #20262D;
+  --sec: #67717C;
+  --accent: #0072B2;
+  --accent-light: #7DB3D8;
+  --highlight: #D55E00;
+  --g1: #8C939B;
+  --g2: #76689C;
+  --g3: #9F3555;
+  --rule: #DFE2E5;
+  --t: 350ms;
+  --t-long: 650ms;
+  color-scheme: light;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  font-feature-settings: "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { overflow: hidden; }
+body.idle { cursor: none; }
+
+#viewport { position: fixed; inset: 0; background: var(--bg); overflow: hidden; }
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 900px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.slide { position: absolute; inset: 0; }
+.slide.enter { animation: slide-in var(--t) ease both; }
+@keyframes slide-in { from { opacity: 0; } to { opacity: 1; } }
+
+.slide-title {
+  position: absolute;
+  left: 96px;
+  top: 66px;
+  width: 1408px;
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.slide-tag {
+  position: absolute;
+  left: 96px;
+  top: 130px;
+  font-size: 22px;
+  color: var(--sec);
+}
+
+.slide-num {
+  position: absolute;
+  right: 80px;
+  bottom: 34px;
+  font-size: 20px;
+  color: var(--sec);
+  font-variant-numeric: tabular-nums;
+}
+
+svg.fig { position: absolute; left: 0; top: 0; overflow: visible; }
+svg.fig text { font-family: inherit; }
+
+/* Text blocks positioned in design pixels. */
+.txt { position: absolute; font-size: 30px; line-height: 1.3; }
+.txt p { margin: 0; }
+.txt p + p { margin-top: 0.35em; }
+.body { font-size: 30px; }
+.label { font-size: 28px; }
+.small { font-size: 26px; }
+.note { font-size: 22px; line-height: 1.35; color: var(--sec); }
+.strong { font-weight: 600; }
+.sec { color: var(--sec); }
+.big { font-size: 34px; font-weight: 600; line-height: 1.25; }
+.num { font-variant-numeric: tabular-nums; }
+.c-accent { color: var(--accent); }
+.c-highlight { color: var(--highlight); }
+.c-g1 { color: var(--g1); }
+.c-g2 { color: var(--g2); }
+.c-g3 { color: var(--g3); }
+
+/* Mathematical notation, set in the same family. */
+.math { white-space: nowrap; font-variant-numeric: lining-nums; }
+.math i { font-style: italic; }
+.math sub { font-size: 0.68em; vertical-align: -0.28em; line-height: 0; }
+.math sup { font-size: 0.68em; vertical-align: 0.55em; line-height: 0; }
+.frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; margin: 0 0.15em; }
+.frac > span { padding: 0 0.3em; text-align: center; white-space: nowrap; }
+/* Pieces of a formula that grow in during an animated build; the slide sets their width. */
+.ins { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: 0.12em; }
+.frac > span:last-child { padding-top: 0.12em; }
+
+/* Title slide. */
+.title-xl { font-size: 54px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
+.question { font-size: 36px; line-height: 1.3; }
+
+/* Tables on backup slides. */
+table.tbl { border-collapse: collapse; font-size: 22px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+table.tbl th { text-align: left; font-weight: 600; padding: 6px 14px 8px; border-bottom: 2px solid var(--rule); vertical-align: bottom; }
+table.tbl td { padding: 6px 14px; border-bottom: 1px solid #ECEEF0; vertical-align: top; white-space: nowrap; }
+table.tbl td.r, table.tbl th.r { text-align: right; }
+table.tbl td.c, table.tbl th.c { text-align: center; }
+table.tbl.sources td { white-space: normal; }
+table.tbl tr.group td { font-weight: 600; padding-top: 12px; }
+
+/* State visibility (deck.js toggles .on and .dim). */
+[data-layer] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t) ease, visibility 0s linear var(--t), clip-path var(--t-long) ease;
+}
+[data-layer].on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t) ease, visibility 0s, clip-path var(--t-long) ease;
+}
+[data-layer].on.dim { opacity: 0.22; }
+/* Line reveal: a left-to-right wipe, reversible by state. */
+[data-layer].wipe { clip-path: inset(-40px 100% -40px -40px); }
+[data-layer].wipe.on { clip-path: inset(-40px -40px -40px -40px); }
+
+/* Colours and positions a slide's onState changes: they ease when live and
+   jump in instant and reduced-motion modes. */
+.tween { transition: fill 650ms ease, transform 700ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+.instant [data-layer], .instant.slide, .instant .tween { transition: none !important; animation: none !important; }
+.reduced [data-layer], .reduced .slide, .reduced .tween { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-layer], .slide, .tween { transition: none !important; animation: none !important; }
+}
+
+/* Overlays: hidden until requested. */
+.overlay { position: fixed; inset: 0; display: none; z-index: 10; }
+.overlay.open { display: block; }
+#black { background: #000; z-index: 20; }
+
+#notes-panel {
+  top: auto;
+  height: 34vh;
+  background: rgba(250, 250, 248, 0.97);
+  border-top: 1px solid var(--rule);
+  padding: 14px 28px 18px;
+  box-sizing: border-box;
+  overflow: auto;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.np-head { display: flex; gap: 22px; flex-wrap: wrap; color: var(--sec); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.np-head b { color: var(--text); font-weight: 600; }
+.np-cue { font-size: 21px; font-weight: 600; margin: 4px 0 6px; }
+.np-notes { margin: 0 0 8px; max-width: 110ch; }
+.np-next { color: var(--sec); }
+.np-next b { color: var(--text); font-weight: 600; }
+.np-src { color: var(--sec); font-size: 14px; margin-top: 10px; overflow-wrap: anywhere; }
+.late { color: #B03A2E !important; }
+
+#overview { background: var(--bg); overflow: auto; padding: 28px 36px 60px; box-sizing: border-box; }
+#overview h2 { font-size: 18px; font-weight: 600; color: var(--sec); margin: 18px 0 10px; }
+.ov-grid { display: grid; grid-template-columns: repeat(auto-fill, 288px); gap: 18px; }
+.ov-item { width: 288px; cursor: pointer; outline: none; }
+.ov-thumb { position: relative; width: 288px; height: 162px; overflow: hidden; border: 1px solid var(--rule); background: var(--bg); }
+.ov-thumb .stage { transform: scale(0.18); }
+.ov-item.current .ov-thumb { border-color: var(--text); }
+.ov-item:focus .ov-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ov-label { font-size: 14px; margin-top: 6px; color: var(--text); line-height: 1.3; }
+.ov-label span { color: var(--sec); font-variant-numeric: tabular-nums; margin-right: 6px; }
+
+#help { background: var(--bg); padding: 48px 64px; box-sizing: border-box; font-size: 19px; line-height: 1.6; overflow: auto; }
+#help table { border-collapse: collapse; }
+#help td { padding: 2px 22px 2px 0; vertical-align: top; }
+#help td:first-child { font-weight: 600; white-space: nowrap; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  background: var(--text); color: var(--bg); padding: 10px 18px; font-size: 16px;
+  opacity: 0; transition: opacity 250ms; pointer-events: none; z-index: 30;
+}
+#toast.show { opacity: 1; }
+
+/* Presenter window. */
+body.presenter { overflow: auto; padding: 18px 22px; box-sizing: border-box; font-size: 17px; }
+.pv-top { display: flex; gap: 26px; align-items: baseline; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.pv-clock { font-size: 40px; font-weight: 600; }
+.pv-meta { color: var(--sec); font-size: 17px; display: flex; gap: 18px; flex-wrap: wrap; }
+.pv-meta b { color: var(--text); font-weight: 600; }
+.pv-row { display: flex; gap: 22px; margin-top: 14px; align-items: flex-start; }
+.pv-col { flex: 1 1 0; min-width: 0; }
+.pv-box { position: relative; overflow: hidden; border: 1px solid var(--rule); background: var(--bg); }
+.pv-label { font-size: 14px; color: var(--sec); margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+.pv-cue { font-size: 24px; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }
+.pv-notes { font-size: 18px; line-height: 1.5; margin: 0 0 12px; }
+.pv-next { font-size: 18px; color: var(--sec); }
+.pv-next b { color: var(--text); }
+.pv-buttons { margin-top: 12px; display: flex; gap: 10px; }
+.pv-buttons button { font: inherit; font-size: 15px; padding: 6px 12px; background: #fff; border: 1px solid var(--rule); cursor: pointer; }
+.pv-src { color: var(--sec); font-size: 13px; margin-top: 10px; overflow-wrap: anywhere; }
+
+/* Print and static export: one slide per page, at design size. */
+body.print { overflow: visible; }
+body.print .page { position: relative; width: 1600px; height: 900px; overflow: hidden; break-after: page; page-break-after: always; }
+body.print .page .stage { position: absolute; transform: none; }
+@page { size: 1600px 900px; margin: 0; }
+
+/* Clickable chips on interactive slides: never focusable, so Space and
+   Enter keep driving the deck. Clicks change only what a slide draws. */
+.chip { display: inline-block; padding: 1px 12px 3px; margin: 0 8px 8px 0; border: 1.5px solid var(--rule); border-radius: 16px; font-size: 20px; line-height: 1.3; color: var(--sec); background: #FFFFFF; cursor: pointer; user-select: none; }
+.chip.on { color: #FFFFFF; background: var(--text); border-color: var(--text); }
+.chip .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+.cc-label { font-size: 18px; color: var(--sec); margin: 6px 0 4px; }
+.cc-key { display: flex; align-items: center; gap: 10px; font-size: 20px; line-height: 1.3; margin-top: 4px; }
