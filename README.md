@@ -116,3 +116,8 @@ controls.
 | `assets/template/` | The starter deck, with four example slides and synthetic example results. |
 | `.claude-plugin/` | The plugin manifest and a marketplace that lists this one plugin. |
 | `docs/` | The screenshot in this README. |
+
+## License
+
+This project is licensed under the MIT License. For details, see
+[`LICENSE`](LICENSE).

@@ -4,6 +4,7 @@
   "author": {
     "name": "bhvieira"
   },
+  "license": "MIT",
   "homepage": "https://github.com/bhvieira/analysis-talk-deck",
   "repository": "https://github.com/bhvieira/analysis-talk-deck",
   "keywords": ["slides", "presentation", "talk", "data-visualization", "d3", "research"]
