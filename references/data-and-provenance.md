@@ -5,7 +5,7 @@
 - The exporter
 - The manifest
 - Finding a data source
-- Participant-level data
+- Data about individual people
 - Adding an analysis for a slide
 
 ## The exporter
@@ -45,7 +45,7 @@ analysis's virtual-environment or conda Python.
 `data/source-manifest.json` lists, for each source file: its path, SHA-256,
 size, modification time and the source keys that read it; plus the
 generator, extraction notes (one line per non-obvious choice: which rule,
-which subset, which rounding), discrepancies, and a `participant_level`
+which subset, which rounding), discrepancies, and an `individual_level`
 statement. The notes panel shows each slide's files with short hashes, so a
 number on screen can be traced while presenting.
 
@@ -58,8 +58,8 @@ the same source tends to hold related tables (other measures recorded beside
 the ones already used). Then look there, directly, rather than searching
 whole drives.
 
-If a variable is missing for part of the data (one dataset reports only a
-total score where the others report the subscale the slide needs), say so
+If a variable is missing for part of the data (one source reports only a
+total where the others report the component the slide needs), say so
 before going further: list where you looked, run what is available, and ask
 for the rest. Never substitute a different variable under the same name.
 
@@ -68,25 +68,32 @@ observation it describes), use the dataset's own linking keys where they
 exist, a stated time window otherwise (for example the nearest record within
 6 months), and report the gaps you accepted.
 
-## Participant-level data
+## Data about individual people
 
 The default is aggregates only: counts, means, intervals, bins, quantiles.
-If the presenter asks for individual points:
+This holds for any data about people: study participants, patients,
+customers, users, employees. If the presenter asks for individual points:
 
-- export the minimum: no IDs, ages to 0.1 year, values rounded, no more
-  columns than the slide draws;
-- state it in the manifest's `participant_level` and in the README;
+- export the minimum: no IDs, values rounded (ages to 0.1 year, for
+  example), no more columns than the slide draws;
+- state it in the manifest's `individual_level` and in the README;
 - add every identifier format to `FORBIDDEN` in `src/plan.js` so the checks
   scan the built file;
-- tell the user to check the data use agreements before sharing the HTML.
+- tell the user to check the data use agreements, consent terms or privacy
+  policy that cover the data before sharing the HTML.
+
+Records that describe no one (sensor readings, simulation runs, benchmark
+timings) can be plotted individually when a slide needs them; say so in
+`individual_level`.
 
 ## Adding an analysis for a slide
 
 When a slide needs a result the analysis doesn't have yet:
 
 1. **Write the specification first**, in the analysis's own plan document
-   (a roadmap, protocol or preregistration), marked post hoc, with the date:
-   what is computed, on whom, how, which estimands, and the reading rule if
+   (a roadmap, protocol, preregistration or design document), marked post
+   hoc, with the date: what is computed, on which data, how, which
+   estimands, and the reading rule if
    the result will be read as support or not. Write it before running
    anything. If the repository has no such document, ask the user where to
    keep one rather than inventing it.

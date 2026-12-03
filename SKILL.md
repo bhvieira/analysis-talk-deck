@@ -1,6 +1,6 @@
 ---
 name: analysis-talk-deck
-description: Build or revise a presenter-controlled, data-driven HTML talk deck from analysis results — a single offline HTML file (esbuild + d3) with builds per slide, speaker cues and notes, a presenter window, a provenance manifest of every source table, a handout, and Playwright layout checks. Use this whenever the user wants a talk, slides, a presentation, a lab-meeting or conference deck built from their own analysis results, or wants to add, change, fix or restyle slides, plots, builds, notes or the handout of such a deck (a folder with src/slides.js and src/plan.js) — even when they only say "make a slide showing X", "update slide 22", "add the other two groups to that plot" or "the axis labels look wrong". Not for PowerPoint/Google Slides files or generic marketing decks.
+description: Build or revise a presenter-controlled, data-driven HTML talk deck from analysis results — a single offline HTML file (esbuild + d3) with builds per slide, speaker cues and notes, a presenter window, a provenance manifest of every source table, a handout, and Playwright layout checks. Use this whenever the user wants a talk, slides, a presentation, a lab-meeting, conference, team or client talk built from their own analysis results, or wants to add, change, fix or restyle slides, plots, builds, notes or the handout of such a deck (a folder with src/slides.js and src/plan.js) — even when they only say "make a slide showing X", "update slide 22", "add the other two groups to that plot" or "the axis labels look wrong". Not for PowerPoint/Google Slides files or generic marketing decks.
 ---
 
 # Analysis talk deck
@@ -17,14 +17,14 @@ Read the reference that fits the task before writing code:
 | --- | --- |
 | Starting a deck, or the slide/state/layer model, interactivity, `onState`, `onKey` | `references/architecture.md` |
 | Any plot: axes, panels, bins, colours, intervals, legends, icons | `references/figures.md` |
-| The exporter, the manifest, participant-level data, post hoc analyses | `references/data-and-provenance.md` |
+| The exporter, the manifest, data about individual people, post hoc analyses | `references/data-and-provenance.md` |
 | Cues, speaker notes, the handout, keeping text in sync | `references/notes-and-handout.md` |
 
 ## Start a new deck
 
 1. **Settle the brief.** Audience, length, the analysis's results folder, the
    story (the question, the evidence in order, the caveats), and whether any
-   participant-level values may appear (default: no). Ask only what the
+   values about individual people may appear (default: no). Ask only what the
    conversation and the repository cannot answer.
 2. **Scaffold.** Copy the starter to a deck folder that doesn't exist yet,
    for example `talks/lab-meeting`:
@@ -88,7 +88,7 @@ These came from mistakes; the reasons matter more than the rules.
   metric and coordinate system a number lives in: the same quantity can
   differ a lot between, for example, raw and standardized units.
 - **If a source cannot be found, say so.** Never substitute a proxy (a total
-  score for the subscale the slide needs, one dataset's file for another's)
+  for the component the slide needs, one dataset's file for another's)
   or fill a gap silently. Report where you looked, run what is available, and
   ask for the rest.
 - **New analyses are written down before they run.** When a slide needs a
@@ -105,13 +105,16 @@ These came from mistakes; the reasons matter more than the rules.
   headline slide, the conclusion slide, earlier slides' "the next slide shows"
   notes, the backups and the handout. Search for the old claim.
 - **Same axes, same bins, same colours.** Panels that are compared share
-  their x and y limits; groups compared at the same ages use the same age
-  bins; a group keeps its colour on every slide. See `references/figures.md`.
-- **No participant-level data by default.** Export aggregates. If the
-  presenter asks for individual points, export the minimum (no IDs, rounded
-  ages and values), state it in the manifest's `participant_level` and the
-  README, keep identifiers out of the payload (`FORBIDDEN` in `plan.js`), and
-  remind the user to check the data use agreements before sharing the file.
+  their x and y limits; groups compared along the same variable (age, dose,
+  time) use the same bins; a group keeps its colour on every slide. See `references/figures.md`.
+- **No records about individual people by default.** Export aggregates. If
+  the presenter asks for individual points about people (study participants,
+  patients, customers, users), export the minimum (no IDs, rounded values),
+  state it in the manifest's `individual_level` and the README, keep
+  identifiers out of the payload (`FORBIDDEN` in `plan.js`), and remind the
+  user to check the data use agreements or privacy terms that cover the data
+  before sharing the file. Records that describe no one (sensor readings,
+  simulation runs) can be plotted individually when a slide needs them.
 - **Be honest in the narration.** Notes give the estimate with its interval,
   the caveat that applies, and what a result does not show. Do not oversell
   a post hoc finding or bury one that contradicts the story.

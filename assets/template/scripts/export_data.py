@@ -3,8 +3,8 @@
 Reads the analysis's result tables and writes data/aggregates.json and
 data/source-manifest.json. Every slide number comes from here: slides read
 it, never type it. Only aggregates leave this script unless the presenter
-explicitly asks for participant-level points (then say so in the manifest's
-`participant_level` and in the README).
+explicitly asks for points about individual people (then say so in the
+manifest's `individual_level` and in the README).
 
 Standard library only, so a fresh deck runs without the analysis's
 environment. A real exporter usually reads pandas tables from the analysis
@@ -118,14 +118,14 @@ def manifest(notes: list[str]) -> dict:
         "results": str(RESULTS),
         "files": files,
         "extraction_notes": notes,
-        "participant_level": "None: every exported value is an aggregate.",
+        "individual_level": "None: every exported value is an aggregate.",
     }
 
 
 def main() -> None:
     res = {"effects": effects(), "by_age": by_age()}
     # Reproduce what the analysis already published before writing anything,
-    # for example group counts against its cohort table, and stop on a
+    # for example group counts against its own summary table, and stop on a
     # mismatch rather than presenting a different number.
     assert all(v["n_control"] == 400 for v in res["effects"].values()), "control counts disagree between contrasts"
     notes = [

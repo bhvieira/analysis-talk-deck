@@ -8,9 +8,9 @@ The helpers in `src/figures.js` already implement the mechanical parts.
 - Axes and titles
 - Panels
 - Comparing groups: bins and means
-- Model curves and their spread
 - Transformed scales
 - Choosing what to plot
+- When you plot a fitted model
 - Intervals, numbers and ticks
 - Colour, legends and small diagrams
 - Lines that mislead
@@ -34,30 +34,60 @@ The helpers in `src/figures.js` already implement the mechanical parts.
 - When a build adds data outside the current range, recompute the shared
   domain in `onState` so the scale widens on that build; say so in the notes.
 - Lay panels out with `panelGrid(area, k)`: one row for one or two panels,
-  two columns otherwise. Title each panel (dataset, sex) inside its box.
+  two columns otherwise. Title each panel (dataset, site, segment) inside its
+  box.
 - Each panel's own summary line (for example "oldest − youngest bin: −2.4
   [−2.7, −2.0]") fits on at most two short lines; long lines run past the
   margin on the right-hand panels.
 
 ## Comparing groups: bins and means
 
-- **Groups compared along a continuous variable use the same bins.** Define
-  the bins once, on the reference group (equal-count, or fixed widths such as
-  5-year age bins), and assign every other group's participants to them, with
-  boundaries halfway between neighbouring reference bins. Separate bins per
-  group put their points at different ages and invite false comparisons.
-- Drop bins with too few participants (for example fewer than 5) rather than
+- **Groups compared along a continuous variable use the same bins**, whether
+  the variable is age, dose, time or price. Define the bins once, on the
+  reference group (equal-count, or fixed widths such as 5-year age bins), and
+  assign every other group's observations to them, with boundaries halfway
+  between neighbouring reference bins. Separate bins per group put their
+  points at different x values and invite false comparisons.
+- Drop bins with too few observations (for example fewer than 5) rather than
   plot noise, and say how many were left out.
-- Plot each group's **mean at its own mean age in the bin, with a vertical
-  interval only** (`meanDot`); horizontal spans clutter when several groups
-  share a bin. The reference group may keep a faint horizontal line showing
-  the bin's age range.
+- Plot each group's **mean at its own mean x value in the bin, with a
+  vertical interval only** (`meanDot`); horizontal spans clutter when several
+  groups share a bin. The reference group may keep a faint horizontal line
+  showing the bin's range.
 - **No individual points unless asked.** Means with intervals carry the
-  comparison; participant-level points raise data-use questions and, with
-  long tails, force a scale that flattens everything else.
+  comparison. Points that describe individual people raise privacy and
+  data-use questions (see `references/data-and-provenance.md`), and with long
+  tails any individual points force a scale that flattens everything else.
 
-## Model curves and their spread
+## Transformed scales
 
+When a quantity is plotted on a transformed scale to spread its extremes (a
+log, a normal score of a probability), **keep the spacing but label the ticks
+with the original quantity**: a log axis labelled 1, 10, 100; a probit axis
+with ticks at Φ⁻¹(p) labelled "5%", "50%", "99.9%". Name the axis by what the
+numbers mean, not by the transform. Mark and explain any cap (values clipped
+at a limit sit in a row at the edge). `probit()` is in `src/data.js`.
+
+## Choosing what to plot
+
+- **The summary must mean something as a whole.** Summing variances across
+  incommensurable measures, or averaging scores on different scales, gives a
+  number nobody can interpret; prefer a quantity defined on all of them at
+  once, and per-variable views on the same footing.
+- If a variable's natural zero matters (a spread, a count), start the axis
+  at zero; otherwise fit the data with `nice()`.
+- Mark boundaries that explain a pattern (a policy change, the edge of the
+  range a model was fitted on) with a light dashed line and a note.
+
+## When you plot a fitted model
+
+These rules apply when a slide shows a model's predictions with their spread:
+a regression curve with its bands, a forecast, a reference distribution that
+observations are compared against.
+
+- When the question is about change across a variable, show the model's
+  curve, the held-out data's binned means and the change from the first to
+  the last bin with its interval.
 - A curve estimated by Monte Carlo jitters if each x gets independent draws.
   Use **the same base draws at every x** (common random numbers) and enough
   of them; check the smooth curve against an independent estimate (the mean
@@ -66,33 +96,16 @@ The helpers in `src/figures.js` already implement the mechanical parts.
   grid.
 - Show the model's spread around its mean with **thin percentile lines**
   (5th, 50th, 95th of the model's own distribution), the mean thick. For two
-  groups pooled (both sexes), take percentiles of the pooled, weighted draws,
-  not the average of each group's percentiles.
-
-## Transformed scales
-
-When a score is plotted on a transformed scale to spread its extremes (a
-normal score of a probability, a log), **keep the spacing but label the ticks
-with the original quantity**: ticks at Φ⁻¹(p) labelled "5%", "50%", "99.9%".
-Name the axis by what the numbers mean ("Share of the predicted distribution
-above the observed value"), not by the transform. Mark and explain any cap (values clipped at
-1 − 10⁻⁶ sit in a row at the top). `probit()` is in `src/data.js`.
-
-## Choosing what to plot
-
-- **The summary must mean something as a whole.** Summing variances across
-  incommensurable measures, or averaging scores on different scales, gives a
-  number nobody can interpret; prefer a joint quantity the model defines (for
-  a probabilistic model, the joint log likelihood of each observation) and
-  per-variable views on the same footing.
-- When the question is about change across a variable, show the model's
-  curve, the held-out data's binned means and the change from the first to
-  the last bin with its interval.
-- If a variable's natural zero matters (a spread, a count), start the axis
-  at zero; otherwise fit the data with `nice()`.
-- Mark boundaries that explain a pattern (the edge of the training data's
-  range, past which estimates behave differently) with a light dashed line
-  and a note.
+  subgroups shown as one, take percentiles of the pooled, weighted draws, not
+  the average of each subgroup's percentiles.
+- To show where observations fall in the model's predicted distribution, plot
+  the share of that distribution above each observed value on a probit axis
+  labelled in percent (see "Transformed scales"), named "Share of the
+  predicted distribution above the observed value". Values clipped at
+  1 − 10⁻⁶ sit in a row at the top: mark and explain the cap.
+- For a summary across several modelled variables, prefer a joint quantity
+  the model defines (for a probabilistic model, the joint log likelihood of
+  each observation) over sums or averages of per-variable scores.
 
 ## Intervals, numbers and ticks
 

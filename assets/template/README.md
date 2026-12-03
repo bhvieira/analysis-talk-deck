@@ -84,9 +84,10 @@ size, modification time, and the slides that use it; the notes panel shows
 each slide's sources. Slide claims that depend on a result are written as
 conditions on the exported numbers, so the text follows the data.
 
-The deck holds aggregates only. If a slide ever needs participant-level
-values, record it in the manifest's `participant_level` and here, and check
-the data use agreements before sharing `presentation.html`.
+The deck holds aggregates only. If a slide ever needs values about individual
+people, record it in the manifest's `individual_level` and here, and check the
+data use agreements or privacy terms that cover the data before sharing
+`presentation.html`.
 
 ## Checks
 

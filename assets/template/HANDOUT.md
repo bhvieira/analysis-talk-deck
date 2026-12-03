@@ -16,7 +16,7 @@ the presenter says, and where every number comes from.
 ## About the talk
 
 - **Question.** One or two sentences.
-- **Data.** Cohorts, sample sizes, and the analysis presented.
+- **Data.** Data sources, sample sizes, and the analysis presented.
 - **Format.** A presenter-controlled HTML deck; the planned main sequence is N
   slides and T seconds.
 
