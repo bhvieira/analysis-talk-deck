@@ -81,7 +81,9 @@ reconstruct the same picture, and the checks can visit every build.
 - Builds accumulate by listing the earlier layers again; dim what is no
   longer the point (`dim`), don't remove it.
 - An element in several layers (`data-layer="a b"`) shows when any of them
-  is shown.
+  is shown, and fades only when every one of its shown layers is dimmed. To
+  fade one row of a group while the others stay, give each row its own
+  layer.
 - Layers fade; `class 'wipe'` on a layer reveals it left to right instead.
 
 ## Interactive slides: chips, onKey, onState
@@ -120,6 +122,9 @@ everywhere else.
 
 Everything is drawn in a 1600 × 900 design space, scaled to the window. The
 title sits at y ≈ 66–120, the tag at y ≈ 130–150; content spans y ≈ 170–850.
+At the default 48 px, a title line holds about 60 characters (fewer with
+many wide letters); a longer title wraps onto the tag, which the checks
+report as an overlap. Shorten it, or set `titleSize`.
 Keep text inside x 70–1530 (the checks warn otherwise) and above y 880. A
 left column for chips and legends works at x 96–456 with the plot area from
 x ≈ 500; leave ≈ 30 px left of a panel grid for its rotated y title.
