@@ -28,6 +28,8 @@ colour, since every group colour has 3:1 contrast on the background.
   push the title into the margin.
 - **Units in every title**: "Response time (ms)", "Concentration (mg/L)".
 - **X titles under the axis**, centred.
+- **Both titles the same size.** `xAxis` and `yAxis` draw their titles at
+  24 px by default; on a crowded slide, pass the same `labelSize` to both.
 - **No line through a label.** When a label must sit on a reference line or a
   grid line (a group name crossing the zero line), pass `halo: true` to
   `text()`: a stroke in the background colour hides the line behind it.

@@ -120,6 +120,8 @@ export function vline(parent, x, y1, y2, o = {}) {
     .attr('stroke-dasharray', o.dash ?? null);
 }
 
+// Both axis helpers draw their title at o.labelSize, SIZE.tick by default,
+// so the x and y titles of one plot match.
 export function xAxis(parent, x, y, o = {}) {
   const [r0, r1] = x.range();
   hline(parent, r0, r1, y, { color: C.axis });
@@ -127,7 +129,7 @@ export function xAxis(parent, x, y, o = {}) {
     vline(parent, x(t), y, y + 8, { color: C.axis });
     text(parent, x(t), y + 30, (o.format ?? String)(t), { size: o.size ?? SIZE.tick, anchor: 'middle', fill: C.sec });
   }
-  if (o.label) text(parent, (r0 + r1) / 2, y + (o.labelDy ?? 70), o.label, { size: SIZE.label, anchor: 'middle' });
+  if (o.label) text(parent, (r0 + r1) / 2, y + (o.labelDy ?? 70), o.label, { size: o.labelSize ?? SIZE.tick, anchor: 'middle', fill: C.text });
 }
 
 // Axis titles run along the axis, centred on it, left of the tick labels.
