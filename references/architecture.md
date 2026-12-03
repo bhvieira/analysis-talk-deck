@@ -28,6 +28,7 @@ deck/
 ├── scripts/
 │   ├── export_data.py    results → data/*.json + manifest
 │   ├── build.mjs         esbuild bundle → dist/presentation.html (fonts inlined)
+│   ├── browser.mjs       finds and launches Chromium for the scripts below
 │   ├── check.mjs         acceptance checks (headless Chromium, offline)
 │   ├── shot.mjs          screenshot a slide/build (optionally after keys)
 │   ├── notes.mjs         dump rendered titles, cues, notes, provenance
@@ -131,5 +132,7 @@ x ≈ 500; leave ≈ 30 px left of a panel grid for its rotated y title.
   remote requests, broken controls or print mode. Treat margin warnings as
   failures.
 - `npm run export` writes PNGs and a PDF of the final (or every) build.
-- Chromium comes from `$CHROMIUM`, Playwright's browser, or any cached
-  Playwright build in `~/.cache/ms-playwright`.
+- Chromium comes from `$CHROMIUM`, then Playwright's own browser (install it
+  once per machine with `npx playwright-core install chromium`), then, for
+  offline machines, any other Chromium in Playwright's cache. If none is
+  found, the scripts stop and print the install command.

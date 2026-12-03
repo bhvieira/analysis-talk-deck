@@ -1,16 +1,43 @@
 // Launch headless Chromium for export and checks. Uses $CHROMIUM if set,
-// otherwise Playwright's own browser, otherwise any cached Playwright build.
+// otherwise Playwright's own browser (`npx playwright-core install chromium`),
+// otherwise the newest other Chromium in Playwright's cache, so an offline
+// machine with an older Playwright download still works.
 import { chromium } from 'playwright-core';
 import { existsSync, readdirSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { homedir, platform } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// Playwright's browser cache on each operating system.
+function playwrightCache() {
+  if (process.env.PLAYWRIGHT_BROWSERS_PATH) return process.env.PLAYWRIGHT_BROWSERS_PATH;
+  if (platform() === 'darwin') return join(homedir(), 'Library', 'Caches', 'ms-playwright');
+  if (platform() === 'win32') return join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'ms-playwright');
+  return join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'ms-playwright');
+}
+
+// The executable inside a chromium-NNNN folder: Chrome for Testing layouts
+// first, then the older Chromium ones.
+const CFT_MAC = 'Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const EXECUTABLES = [
+  'chrome-linux64/chrome',
+  'chrome-linux-arm64/chrome',
+  'chrome-linux/chrome',
+  `chrome-mac-arm64/${CFT_MAC}`,
+  `chrome-mac-x64/${CFT_MAC}`,
+  'chrome-mac/Chromium.app/Contents/MacOS/Chromium',
+  'chrome-win64/chrome.exe',
+  'chrome-win/chrome.exe',
+];
+
 function cachedChromium() {
-  const cache = join(homedir(), '.cache', 'ms-playwright');
+  const cache = playwrightCache();
   if (!existsSync(cache)) return undefined;
-  for (const dir of readdirSync(cache).filter((d) => d.startsWith('chromium-')).sort().reverse()) {
-    for (const sub of ['chrome-linux64/chrome', 'chrome-linux/chrome', 'chrome-mac/Chromium.app/Contents/MacOS/Chromium', 'chrome-win/chrome.exe']) {
+  const builds = readdirSync(cache)
+    .filter((d) => /^chromium-\d+$/.test(d))
+    .sort((a, b) => Number(b.slice(9)) - Number(a.slice(9)));
+  for (const dir of builds) {
+    for (const sub of EXECUTABLES) {
       const path = join(cache, dir, sub);
       if (existsSync(path)) return path;
     }
@@ -20,8 +47,14 @@ function cachedChromium() {
 
 export async function launch() {
   const executablePath = process.env.CHROMIUM ?? (existsSync(chromium.executablePath()) ? undefined : cachedChromium());
-  // Offline by construction: the deck must not need the network.
-  return chromium.launch({ executablePath, args: ['--disable-background-networking'] });
+  try {
+    // Offline by construction: the deck must not need the network.
+    return await chromium.launch({ executablePath, args: ['--disable-background-networking'] });
+  } catch (error) {
+    if (executablePath || !/Executable doesn't exist/.test(error.message)) throw error;
+    console.error('No Chromium found for Playwright. Run `npx playwright-core install chromium` in the deck folder,\nor set CHROMIUM to the path of a Chrome or Chromium executable.');
+    process.exit(1);
+  }
 }
 
 export const deckUrl = (file, query = '', hash = '') => `${pathToFileURL(file).href}${query}${hash}`;

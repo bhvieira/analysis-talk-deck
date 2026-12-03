@@ -29,7 +29,9 @@ Read the reference that fits the task before writing code:
 2. **Scaffold.** Copy the starter to a deck folder that doesn't exist yet,
    for example `talks/lab-meeting`:
    `cp -R "${CLAUDE_SKILL_DIR}/assets/template" talks/lab-meeting`. In it,
-   run `npm install`, point `RESULTS` in `scripts/export_data.py` at the
+   run `npm install`, and `npx playwright-core install chromium` if the
+   machine has no Chromium for Playwright yet (the checks, screenshots and
+   export need one). Point `RESULTS` in `scripts/export_data.py` at the
    analysis, then `npm run data`, `npm run build`, `npm run check`. The
    example slides are there to copy from; replace them. If `npm install`
    cannot reach the network, symlink `node_modules` from an existing deck

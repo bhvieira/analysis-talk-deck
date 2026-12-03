@@ -41,10 +41,13 @@ does nothing. The URL keeps the slide and build, for example
 
 ## Edit and rebuild
 
-You need Node.js 20 or later and Python 3.
+You need Node.js 20 or later and Python 3. The checks, screenshots, and static
+export also need a Chromium that Playwright can drive; install it once per
+machine with the second command in the following block.
 
 ```sh
 npm install            # pinned dependencies
+npx playwright-core install chromium   # once per machine
 npm run data           # result tables -> data/*.json and the source manifest
 npm run build          # src/ + data/ -> dist/presentation.html
 npm run dev            # rebuild on every change; reload the file to see it
