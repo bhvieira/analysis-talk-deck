@@ -14,10 +14,14 @@ export const C = {
   accent: '#0072B2',
   accentLight: '#7DB3D8',
   highlight: '#D55E00',
-  g1: '#8C939B',
-  g1Light: '#C9CED3',
-  g2: '#76689C',
-  g3: '#9F3555',
+  // Each group colour has 3:1 contrast or more on bg, and the three stay
+  // apart in normal and colour-deficient vision.
+  g1: '#848B93',
+  g1Light: '#C6CBD0',
+  g2: '#5B3FA8',
+  g2Light: '#B9ACDC',
+  g3: '#A8325A',
+  g3Light: '#DDA7B9',
   axis: '#9AA1A8',
   rule: '#E3E6E9',
   bg: '#FAFAF8',

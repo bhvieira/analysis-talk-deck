@@ -122,7 +122,9 @@ observations are compared against.
 
 - One colour per group on every slide (the reference group grey; the others
   from `C.g2`, `C.g3`); a highlight colour for thresholds and flags; light
-  variants for secondary marks.
+  variants (`C.g1Light`, `C.g2Light`, `C.g3Light`) for secondary marks.
+  Any colour you add needs 3:1 contrast or more on the background and must
+  stay distinct from the others in colour-deficient vision.
 - Legends sit in the left column, a few short rows; check they don't wrap
   into the next element at both checked sizes. A legend that changes with
   the view (all variables together against one variable) should say which
