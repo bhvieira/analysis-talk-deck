@@ -25,6 +25,7 @@ deck/
 │   ├── data.js           exported results and number formats
 │   └── styles.css        the visual system
 ├── data/                 aggregates.json, source-manifest.json (+ any other exports)
+├── assets/logos/         optional logos for the title slide, inlined by the build
 ├── scripts/
 │   ├── data.mjs          runs export_data.py with $PYTHON or the first Python found
 │   ├── export_data.py    results → data/*.json + manifest
@@ -125,8 +126,12 @@ x ≈ 500; leave ≈ 30 px left of a panel grid for its rotated y title.
 
 ## Build, checks, export
 
-- `npm run build` inlines fonts (Inter), CSS, data and code into one HTML
-  file. `npm run dev` rebuilds on change.
+- `npm run build` inlines fonts (Inter), CSS, data, code and logos into one
+  HTML file. `npm run dev` rebuilds on change.
+- Logos: put PNG, SVG, JPEG or WebP files in `assets/logos/`. `import logos
+  from 'virtual:logos'` gives an object from file name (without extension)
+  to data URI; the template's title slide shows them in a row, in file-name
+  order, and shows nothing when the folder is empty.
 - `npm run check` loads the file offline in Chromium at 1600 × 900 and
   1280 × 720, visits every build, and fails on text off the canvas, text
   overlapping text, overflowing blocks, a plan mismatch, forbidden patterns,

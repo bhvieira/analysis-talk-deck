@@ -110,6 +110,8 @@ svg.fig text { font-family: inherit; }
 /* Title slide. */
 .title-xl { font-size: 54px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
 .question { font-size: 36px; line-height: 1.3; }
+.logos { display: flex; align-items: center; gap: 48px; }
+.logos img { height: 80px; width: auto; }
 
 /* Tables on backup slides. */
 table.tbl { border-collapse: collapse; font-size: 22px; line-height: 1.3; font-variant-numeric: tabular-nums; }

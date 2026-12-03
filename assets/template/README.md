@@ -67,6 +67,7 @@ npm run export         # static PNGs and a PDF in dist/static/
 | `src/deck.js` | Navigation, states, overview, notes panel, presenter window, print. |
 | `src/styles.css` | The visual system. |
 | `data/` | Exported results and the source manifest. |
+| `assets/logos/` | Optional logos for the title slide (PNG, SVG, JPEG, or WebP). |
 | `scripts/` | Data export, build, checks, screenshots, notes, static export. |
 
 `npm run data` runs `scripts/export_data.py` with the first of `python3`,

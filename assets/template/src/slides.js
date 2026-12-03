@@ -5,6 +5,7 @@
 // notes }: the layers it shows, the layers it dims, the presenter's one-line
 // cue and the spoken notes. Numbers come from ./data.js, never typed; titles
 // that state a result are conditions on those numbers.
+import logos from 'virtual:logos';
 import { res, num, signed, ci, span } from './data.js';
 import {
   C, SIZE, svg, layer, block, text, hline, vline, xAxis, yAxis, gridTitles, panelGrid, curve, interval, meanDot, scaleLinear,
@@ -12,6 +13,9 @@ import {
 
 // Presenter attribution for the title slide; empty shows none.
 export const ATTRIBUTION = '';
+// Logos for the title slide: every image in assets/logos/, in file-name
+// order; an empty folder shows none.
+const LOGOS = Object.keys(logos).sort().map((name) => `<img src="${logos[name]}" alt="${name}">`).join('');
 const CI_NOTE = 'Intervals: 95% percentile bootstrap.';
 
 // ---------------------------------------------------------------- slide 1
@@ -33,6 +37,7 @@ const opening = {
   render(el) {
     block(el, { x: 96, y: 300, w: 1300, cls: 'title-xl', layer: 'title', html: opening.title });
     block(el, { x: 96, y: 400, w: 1300, cls: 'question sec', layer: 'title', html: 'Does group B differ from group A, and at which ages?' });
+    if (LOGOS) block(el, { x: 96, y: 620, w: 1300, cls: 'logos', layer: 'title', html: LOGOS });
     if (ATTRIBUTION) block(el, { x: 96, y: 760, w: 1300, cls: 'label', layer: 'title', html: ATTRIBUTION });
   },
 };
