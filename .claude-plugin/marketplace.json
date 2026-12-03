@@ -1,0 +1,14 @@
+{
+  "name": "analysis-talk-deck",
+  "owner": {
+    "name": "bhvieira"
+  },
+  "description": "The analysis-talk-deck skill for Claude Code.",
+  "plugins": [
+    {
+      "name": "analysis-talk-deck",
+      "source": "./",
+      "description": "Build presenter-controlled, data-driven HTML talk decks from analysis results."
+    }
+  ]
+}

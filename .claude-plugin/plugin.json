@@ -1,0 +1,10 @@
+{
+  "name": "analysis-talk-deck",
+  "description": "Build presenter-controlled, data-driven HTML talk decks from analysis results: one offline file with builds, speaker notes, a presenter window, source provenance, a handout, and layout checks.",
+  "author": {
+    "name": "bhvieira"
+  },
+  "homepage": "https://github.com/bhvieira/analysis-talk-deck",
+  "repository": "https://github.com/bhvieira/analysis-talk-deck",
+  "keywords": ["slides", "presentation", "talk", "data-visualization", "d3", "research"]
+}
