@@ -59,6 +59,21 @@ export function block(slide, o) {
   return d;
 }
 
+// One shared SVG filter per document (the presenter window is a second
+// document): flood the element's box with the background, then draw it.
+function haloFilter(doc) {
+  if (!doc.getElementById('deck-halo')) {
+    const defs = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    defs.setAttribute('width', '0');
+    defs.setAttribute('height', '0');
+    defs.setAttribute('aria-hidden', 'true');
+    defs.style.position = 'absolute';
+    defs.innerHTML = `<filter id="deck-halo" x="-0.04" y="-0.1" width="1.08" height="1.2"><feFlood flood-color="${C.bg}"/><feComposite in="SourceGraphic" operator="over"/></filter>`;
+    doc.body.appendChild(defs);
+  }
+  return 'url(#deck-halo)';
+}
+
 export function text(parent, x, y, str, o = {}) {
   const t = parent
     .append('text')
@@ -74,6 +89,9 @@ export function text(parent, x, y, str, o = {}) {
     // o.tnum forces them on or off.
     .style('font-variant-numeric', (o.tnum ?? /\d/.test(String(str))) ? 'tabular-nums' : 'normal');
   if (o.italic) t.attr('font-style', 'italic');
+  // A halo hides the line behind a label that must sit on a reference line or
+  // a grid line: the label's box is filled with the background colour.
+  if (o.halo) t.attr('filter', haloFilter(parent.node().ownerDocument));
   t.text(str);
   return t;
 }

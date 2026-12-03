@@ -24,6 +24,9 @@ The helpers in `src/figures.js` already implement the mechanical parts.
   push the title into the margin.
 - **Units in every title**: "Response time (ms)", "Concentration (mg/L)".
 - **X titles under the axis**, centred.
+- **No line through a label.** When a label must sit on a reference line or a
+  grid line (a group name crossing the zero line), pass `halo: true` to
+  `text()`: a stroke in the background colour hides the line behind it.
 
 ## Panels
 
