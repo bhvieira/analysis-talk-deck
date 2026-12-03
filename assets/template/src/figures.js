@@ -65,7 +65,10 @@ export function text(parent, x, y, str, o = {}) {
     .attr('text-anchor', o.anchor ?? 'start')
     .attr('dominant-baseline', o.baseline ?? 'middle')
     .style('fill', o.fill ?? C.text)
-    .style('font-variant-numeric', 'tabular-nums');
+    // Tabular figures keep numbers aligned, but Inter's tabular set also
+    // widens hyphens ("one-page"), so they apply only to text with digits;
+    // o.tnum forces them on or off.
+    .style('font-variant-numeric', (o.tnum ?? /\d/.test(String(str))) ? 'tabular-nums' : 'normal');
   if (o.italic) t.attr('font-style', 'italic');
   t.text(str);
   return t;
