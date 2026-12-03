@@ -32,7 +32,7 @@ deck/
 │   ├── build.mjs         esbuild bundle → dist/presentation.html (fonts inlined)
 │   ├── browser.mjs       finds and launches Chromium for the scripts below
 │   ├── check.mjs         acceptance checks (headless Chromium, offline)
-│   ├── shot.mjs          screenshot a slide/build (optionally after keys)
+│   ├── shot.mjs          screenshots: one build (optionally after keys), a slide, or the deck
 │   ├── notes.mjs         dump rendered titles, cues, notes, provenance
 │   └── export-static.mjs PNGs per slide and a PDF
 ├── HANDOUT.md            slide-by-slide companion

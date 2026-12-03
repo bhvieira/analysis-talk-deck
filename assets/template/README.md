@@ -53,6 +53,7 @@ npm run build          # src/ + data/ -> dist/presentation.html
 npm run dev            # rebuild on every change; reload the file to see it
 npm run check          # acceptance checks
 npm run shot -- by-age 2 /tmp/by-age.png   # screenshot a slide and build
+npm run shot -- all /tmp/shots              # screenshot every build of every slide
 npm run notes          # every slide's cues and notes, as rendered
 npm run export         # static PNGs and a PDF in dist/static/
 ```

@@ -62,9 +62,11 @@ After every change, in order:
 
 1. `npm run data` if results or the exporter changed, then `npm run build`.
 2. `npm run check`. It must report no failures and no warnings.
-3. `npm run shot -- <slide-id> <build> <png>` for every build you changed
-   (add key names after the path to step an interactive slide), then **look
-   at the image**. The checks see text against text only: a label crossing a
+3. Screenshot every build you changed, then **look at the image**:
+   `npm run shot -- <slide-id> all <dir>` takes every build of a slide,
+   `npm run shot -- all <dir>` every build of the deck, both in one browser;
+   `npm run shot -- <slide-id> <build> <png> [keys...]` takes one build,
+   after key presses that step an interactive slide. The checks see text against text only: a label crossing a
    curve, a legend running into a chip row, a wrapped axis note sitting on a
    panel title, a tick label lost in a lookup all pass the checks and are
    obvious in a screenshot.
