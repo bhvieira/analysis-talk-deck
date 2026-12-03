@@ -31,11 +31,19 @@ OUT = HERE / "data"
 used: dict[str, set[str]] = {}
 
 
+def record(path: Path, key: str) -> Path:
+    """Record a source file under a slide's source key, so the manifest hashes
+    it and the notes panel lists it. table() calls this; call it directly for
+    a source that is not a table, such as the plan that states a decision
+    rule the slides quote."""
+    used.setdefault(str(path.relative_to(HERE.parent) if path.is_relative_to(HERE.parent) else path), set()).add(key)
+    return path
+
+
 def table(name: str, key: str) -> list[dict]:
     """Read a result table and record which source key used it. A slide's
     sourceKeys name these keys, so its notes list the files and hashes."""
-    path = RESULTS / name
-    used.setdefault(str(path.relative_to(HERE.parent) if path.is_relative_to(HERE.parent) else path), set()).add(key)
+    path = record(RESULTS / name, key)
     with path.open(newline="") as handle:
         return list(csv.DictReader(handle))
 

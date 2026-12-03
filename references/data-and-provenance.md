@@ -16,7 +16,9 @@ other JSON the slides import), plus `data/source-manifest.json`.
 
 - Read every table through `table(name, key)`: it records the file under the
   slide's source key, which the manifest hashes and the notes panel lists.
-  A slide's `sourceKeys` names those keys.
+  A slide's `sourceKeys` names those keys. Record a source that is not a
+  table (the plan whose decision rule a slide quotes, a protocol) with
+  `record(path, key)`, so it is hashed and listed too.
 - Select rows with `one(rows, **match)`, which fails unless exactly one row
   matches, so a renamed column or a duplicated row stops the export instead
   of silently exporting the wrong number.
