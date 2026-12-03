@@ -46,7 +46,7 @@ export also need a Chromium that Playwright can drive; install it once per
 machine with the second command in the following block.
 
 ```sh
-npm install            # pinned dependencies
+npm install            # versions pinned by package-lock.json
 npx playwright-core install chromium   # once per machine
 npm run data           # result tables -> data/*.json and the source manifest
 npm run build          # src/ + data/ -> dist/presentation.html
