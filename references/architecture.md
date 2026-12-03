@@ -26,6 +26,7 @@ deck/
 │   └── styles.css        the visual system
 ├── data/                 aggregates.json, source-manifest.json (+ any other exports)
 ├── scripts/
+│   ├── data.mjs          runs export_data.py with $PYTHON or the first Python found
 │   ├── export_data.py    results → data/*.json + manifest
 │   ├── build.mjs         esbuild bundle → dist/presentation.html (fonts inlined)
 │   ├── browser.mjs       finds and launches Chromium for the scripts below

@@ -34,8 +34,11 @@ other JSON the slides import), plus `data/source-manifest.json`.
   there too, never in `data/`.
 
 In a real project the exporter usually runs in the analysis's environment
-(`uv run --project <repo> python scripts/export_data.py`) with pandas;
-the template's standard-library version shows the pattern.
+with pandas; the template's standard-library version shows the pattern.
+`npm run data` runs it with the first of `python3`, `python` and `py -3`
+that works, or with the command in `PYTHON` when it is set, for example
+`PYTHON="uv run --project ../.. python" npm run data`, or the path to the
+analysis's virtual-environment or conda Python.
 
 ## The manifest
 

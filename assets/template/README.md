@@ -69,6 +69,11 @@ npm run export         # static PNGs and a PDF in dist/static/
 | `data/` | Exported results and the source manifest. |
 | `scripts/` | Data export, build, checks, screenshots, notes, static export. |
 
+`npm run data` runs `scripts/export_data.py` with the first of `python3`,
+`python`, and `py -3` that works. To use the analysis's own environment, set
+`PYTHON` to the command that starts its Python, for example
+`PYTHON="uv run --project ../.. python" npm run data`.
+
 ## Data and provenance
 
 Every number on a slide comes from `data/aggregates.json`, which

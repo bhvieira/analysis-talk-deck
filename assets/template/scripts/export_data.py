@@ -8,9 +8,10 @@ explicitly asks for participant-level points (then say so in the manifest's
 
 Standard library only, so a fresh deck runs without the analysis's
 environment. A real exporter usually reads pandas tables from the analysis
-and runs in its environment: `uv run --project <repo> python scripts/export_data.py`.
+and runs in its environment: set PYTHON to the command that starts that
+environment's Python, for example PYTHON="uv run --project ../.. python".
 
-Run from the deck folder:  python3 scripts/export_data.py
+Run from the deck folder:  npm run data
 """
 
 from __future__ import annotations
