@@ -3,7 +3,10 @@
 // Plan (src/plan.js): main slide count, total seconds, builds per slide.
 // Payload: no forbidden identifiers or remote URLs. Every build at 1600 × 900
 // and 1280 × 720: no text off the canvas, no overlapping text, no overflowing
-// text blocks; text inside the 70 px side margins is a warning. Controls:
+// text blocks; text inside the 70 px side margins is a warning. Text
+// contrast (WCAG AA) against what is behind it: 4.5:1 below 24 px, 3:1 from
+// 24 px; dimmed layers are skipped, and SVG text drawn over a filled shape
+// names that shape's colour with data-bg="#rrggbb" on itself or a parent. Controls:
 // deep links, forward and back, reload, rapid presses, Home and End, number
 // entry, overview, notes, black screen, reduced motion, replay, typing
 // suppression, presenter window. Print mode.
@@ -48,7 +51,7 @@ async function geometry(viewport) {
   for (let i = 0; i < plan.length; i++) {
     for (let b = 0; b < plan[i].n; b++) {
       const issues = await page.evaluate(
-        ([i, b]) => {
+        ([i, b, contrast]) => {
           window.deck.show(i, b);
           const stage = document.querySelector('#viewport .stage');
           const sr = stage.getBoundingClientRect();
@@ -94,9 +97,51 @@ async function geometry(viewport) {
           for (const d of slide.querySelectorAll('.txt, .slide-title')) {
             if (visible(d) && d.scrollWidth > d.clientWidth + 1) out.push(`overflow: "${d.textContent.trim().slice(0, 40)}"`);
           }
+          // Text contrast, once per build (it does not depend on the window).
+          if (contrast) {
+            const rgb = (s) => {
+              if (s.startsWith('#')) return { r: parseInt(s.slice(1, 3), 16), g: parseInt(s.slice(3, 5), 16), b: parseInt(s.slice(5, 7), 16), a: 1 };
+              const m = s.match(/[\d.]+/g).map(Number);
+              return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 };
+            };
+            const mix = (fg, bg, a) => ({ r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a) });
+            const lum = (c) => [c.r, c.g, c.b]
+              .map((v) => v / 255)
+              .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+              .reduce((sum, v, j) => sum + v * [0.2126, 0.7152, 0.0722][j], 0);
+            const behind = (el) => {
+              const hint = el.closest('[data-bg]');
+              if (hint) return rgb(hint.dataset.bg);
+              for (let e = el.closest('svg') ?? el; e; e = e.parentElement) {
+                const c = rgb(getComputedStyle(e).backgroundColor);
+                if (c.a > 0) return mix(c, { r: 255, g: 255, b: 255 }, c.a);
+              }
+              return { r: 255, g: 255, b: 255 };
+            };
+            const texts = new Set(slide.querySelectorAll('svg text'));
+            const tw = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
+            for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+              if (n.textContent.trim() && !n.parentElement.closest('svg')) texts.add(n.parentElement);
+            }
+            for (const el of texts) {
+              if (!el.textContent.trim() || !visible(el) || el.closest('.dim') || !el.getClientRects().length) continue;
+              const cs = getComputedStyle(el);
+              const isSvg = el instanceof SVGElement;
+              const paint = isSvg ? cs.fill : cs.color;
+              if (!paint.startsWith('rgb')) continue;
+              const fg = rgb(paint);
+              const bg = behind(el);
+              const alpha = fg.a * parseFloat(cs.opacity) * (isSvg ? parseFloat(cs.fillOpacity) : 1);
+              const [l1, l2] = [lum(mix(fg, bg, alpha)), lum(bg)];
+              const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+              const size = parseFloat(cs.fontSize);
+              const need = size >= 24 ? 3 : 4.5;
+              if (ratio < need) out.push(`contrast: "${el.textContent.trim().slice(0, 40)}" ${ratio.toFixed(2)}:1 at ${Math.round(size)} px; needs ${need}:1`);
+            }
+          }
           return [...new Set(out)];
         },
-        [i, b],
+        [i, b, viewport.width === 1600],
       );
       const label = plan[i].backup ? `B${i - main.length + 1}` : `${i + 1}`;
       for (const msg of issues) (msg.startsWith('margin') ? warnings : failures).push(`${viewport.width}×${viewport.height} ${label}.${b + 1} ${msg}`);

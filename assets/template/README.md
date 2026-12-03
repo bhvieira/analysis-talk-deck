@@ -94,7 +94,8 @@ data use agreements or privacy terms that cover the data before sharing
 
 `npm run check` tests `dist/presentation.html` in headless Chromium with the
 network disabled: the plan in `src/plan.js`; every build at 1600 × 900 and
-1280 × 720 for text off the canvas, overlapping text, and overflowing blocks;
+1280 × 720 for text off the canvas, overlapping text, overflowing blocks, and
+text with too little contrast to read;
 the controls; print mode; and the payload for forbidden identifiers and remote
 requests. The geometry checks see text against text only, so look at
 screenshots of every build you change.

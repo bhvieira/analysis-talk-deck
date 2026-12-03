@@ -134,6 +134,11 @@ observations are compared against.
   variants (`C.g1Light`, `C.g2Light`, `C.g3Light`) for secondary marks.
   Any colour you add needs 3:1 contrast or more on the background and must
   stay distinct from the others in colour-deficient vision.
+- **Text contrast.** `npm run check` fails text below 4.5:1 contrast with
+  what is behind it, or below 3:1 at 24 px or larger, so coloured text under
+  24 px (a group colour, the highlight) fails. For SVG text drawn over a
+  filled shape, set `data-bg` to the shape's colour on the text or its group,
+  so the check compares against the shape.
 - Legends sit in the left column, a few short rows; check they don't wrap
   into the next element at both checked sizes. A legend that changes with
   the view (all variables together against one variable) should say which

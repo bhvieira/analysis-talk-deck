@@ -139,7 +139,8 @@ x ≈ 500; leave ≈ 30 px left of a panel grid for its rotated y title.
   order, and shows nothing when the folder is empty.
 - `npm run check` loads the file offline in Chromium at 1600 × 900 and
   1280 × 720, visits every build, and fails on text off the canvas, text
-  overlapping text, overflowing blocks, a plan mismatch, forbidden patterns,
+  overlapping text, overflowing blocks, text with too little contrast (see
+  `references/figures.md`), a plan mismatch, forbidden patterns,
   remote requests, broken controls or print mode. Treat margin warnings as
   failures.
 - `npm run export` writes PNGs and a PDF of the final (or every) build.
