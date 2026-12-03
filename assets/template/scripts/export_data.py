@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 # The analysis's results folder. Point it at the real one, for example
-# HERE.parent.parent / "analyses" / "analysis_4" / "results".
+# HERE.parent.parent / "analysis" / "results".
 RESULTS = HERE / "example-results"
 OUT = HERE / "data"
 
