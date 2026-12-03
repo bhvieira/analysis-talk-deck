@@ -1,6 +1,6 @@
 ---
 name: analysis-talk-deck
-description: Build or revise a presenter-controlled, data-driven HTML talk deck from analysis results — a single offline HTML file (esbuild + d3) with builds per slide, speaker cues and notes, a presenter window, a provenance manifest of every source table, a handout, and Playwright layout checks. Use this whenever the user wants a talk, slides, a presentation, a lab-meeting or conference deck built from their own analysis results, or wants to add, change, fix or restyle slides, plots, builds, notes or the handout of such a deck (for example presentations/presentation_N in a research repo) — even when they only say "make a slide showing X", "update slide 22", "add the other two groups to that plot" or "the axis labels look wrong". Not for PowerPoint/Google Slides files or generic marketing decks.
+description: Build or revise a presenter-controlled, data-driven HTML talk deck from analysis results — a single offline HTML file (esbuild + d3) with builds per slide, speaker cues and notes, a presenter window, a provenance manifest of every source table, a handout, and Playwright layout checks. Use this whenever the user wants a talk, slides, a presentation, a lab-meeting or conference deck built from their own analysis results, or wants to add, change, fix or restyle slides, plots, builds, notes or the handout of such a deck (a folder with src/slides.js and src/plan.js) — even when they only say "make a slide showing X", "update slide 22", "add the other two groups to that plot" or "the axis labels look wrong". Not for PowerPoint/Google Slides files or generic marketing decks.
 ---
 
 # Analysis talk deck
@@ -26,12 +26,14 @@ Read the reference that fits the task before writing code:
    story (the question, the evidence in order, the caveats), and whether any
    participant-level values may appear (default: no). Ask only what the
    conversation and the repository cannot answer.
-2. **Scaffold.** Copy `assets/template/` to the new deck folder (for example
-   `presentations/presentation_2/`), run `npm install`, point `RESULTS` in
-   `scripts/export_data.py` at the analysis, then `npm run data`, `npm run
-   build`, `npm run check`. The example slides are there to copy from; replace
-   them. If `npm install` cannot reach the network, symlink `node_modules`
-   from an existing deck with the same dependencies.
+2. **Scaffold.** Copy the starter to a deck folder that doesn't exist yet,
+   for example `talks/lab-meeting`:
+   `cp -R "${CLAUDE_SKILL_DIR}/assets/template" talks/lab-meeting`. In it,
+   run `npm install`, point `RESULTS` in `scripts/export_data.py` at the
+   analysis, then `npm run data`, `npm run build`, `npm run check`. The
+   example slides are there to copy from; replace them. If `npm install`
+   cannot reach the network, symlink `node_modules` from an existing deck
+   with the same dependencies.
 3. **Write the exporter before the slides.** Each slide's numbers enter
    `data/aggregates.json` through `table()`, which records the file under the
    slide's source key so the manifest can hash it. Make the exporter
@@ -92,7 +94,11 @@ These came from mistakes; the reasons matter more than the rules.
   specification first (what, how, the reading rule), label it post hoc, run
   it in the analysis code (not in the deck), record its results, and only
   then export and plot it. If the user redefines it midway, say so in the
-  specification rather than rewriting history.
+  specification rather than rewriting history. If the repository has no
+  specification document, ask where to keep one. If the analysis lives
+  elsewhere or you can't run it, write the specification for whoever owns it
+  and leave the slide out until the results exist; never compute the result
+  in the deck or the exporter instead.
 - **When a result changes the story, change every place that tells it.** The
   headline slide, the conclusion slide, earlier slides' "the next slide shows"
   notes, the backups and the handout. Search for the old claim.
@@ -124,7 +130,7 @@ A structural change touches more than the slide:
 ## Running analyses for a slide
 
 Heavy computations (model draws, bootstraps, GPU work) belong in the
-analysis code, run in the background, with their outputs cached by the
-parameters that determine them so a rerun of a downstream step doesn't
-recompute them. Check that the GPU is free before using it. Wait for a
-background job's completion notice rather than polling for its process.
+analysis code, with their outputs cached by the parameters that determine
+them so a rerun of a downstream step doesn't recompute them. Run long jobs in
+the background, and follow any limits the project or the user sets on memory,
+GPU and threads.

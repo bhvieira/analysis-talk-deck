@@ -85,13 +85,15 @@ When a slide needs a result the analysis doesn't have yet:
    (a roadmap, protocol or preregistration), marked post hoc, with the date:
    what is computed, on whom, how, which estimands, and the reading rule if
    the result will be read as support or not. Write it before running
-   anything.
+   anything. If the repository has no such document, ask the user where to
+   keep one rather than inventing it.
 2. **Implement it in the analysis code** as its own stage, with checks that
    reproduce existing numbers (the unchanged controls give the saved scores;
    a new curve agrees with an older estimate within Monte Carlo error) and
    unit tests for new functions.
-3. **Run it**, check the GPU first for GPU work, in the background for long
-   jobs; cache expensive intermediate results keyed by their parameters.
+3. **Run it**, in the background for long jobs and within any limits the
+   project or the user sets on memory, GPU and threads; cache expensive
+   intermediate results keyed by their parameters.
 4. **Record the results** in the analysis's findings document: the numbers
    with intervals, what they establish, and what they don't.
 5. **Then export and plot.** The slide's provenance names the new tables
@@ -101,3 +103,9 @@ If the user changes the definition midway (a different summary statistic,
 a different set of bins), update the
 specification to say what changed and why, remove the superseded outputs, and
 keep only the current version on the slides.
+
+If the analysis is not in this repository, or you can't run it (a
+collaborator's results, a pipeline whose data or environment you don't
+have), stop after step 1: write the specification for whoever owns the
+analysis, and leave the slide out until its results exist. Never compute the
+result in the deck or the exporter instead.
