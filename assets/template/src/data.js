@@ -20,9 +20,19 @@ export function signed(value, digits = 1) {
 
 export const pct = (share, digits = 1) => `${num(share * 100, digits)}%`;
 
-// "0.86 [0.84, 0.89]"; options scale the values or add a sign or a unit.
-export function ci(v, digits = 2, { scale = 1, sign = false, unit = '' } = {}) {
-  const f = (x) => (sign ? signed(x * scale, digits) : num(x * scale, digits));
+// An amount with its currency symbol after the sign: "€0.35", "−$1.20",
+// "CHF 12.50"; with sign: true, "+£3.00". Pass the symbol the data use.
+export function money(value, symbol, digits = 2, { sign = false } = {}) {
+  const text = num(Math.abs(value), digits);
+  const zero = Number(text) === 0;
+  const mark = value < 0 && !zero ? MINUS : sign && value > 0 && !zero ? '+' : '';
+  return `${mark}${symbol}${text}`;
+}
+
+// "0.86 [0.84, 0.89]"; options scale the values, add a sign or a unit, or put
+// a currency symbol on the estimate: "+€0.35 [0.13, 0.58]".
+export function ci(v, digits = 2, { scale = 1, sign = false, unit = '', symbol = '' } = {}) {
+  const f = (x) => (symbol ? money(x * scale, symbol, digits, { sign }) : sign ? signed(x * scale, digits) : num(x * scale, digits));
   const bound = (x) => num(x * scale, digits);
   return `${f(v.est)}${unit} [${bound(v.lo)}, ${bound(v.hi)}]`;
 }

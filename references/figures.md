@@ -113,9 +113,11 @@ observations are compared against.
 ## Intervals, numbers and ticks
 
 - Every estimate carries its interval; the notes give n.
-- Use `num`, `signed`, `pct`, `ci`, `span` from `src/data.js`: true minus
-  signs, no "−0.0", signs on differences, "1.4–2.6" for one-sided ranges and
-  "−0.2 to +0.3" when a range crosses zero. Describe a fall as a positive
+- Use `num`, `signed`, `pct`, `money`, `ci`, `span` from `src/data.js`: true
+  minus signs, no "−0.0", signs on differences, "1.4–2.6" for one-sided
+  ranges and "−0.2 to +0.3" when a range crosses zero. Amounts take their
+  currency symbol after the sign ("−€0.75"): `money(v, '€')`, or
+  `ci(v, 2, { sign: true, symbol: '€' })` for "+€0.35 [0.13, 0.58]". Describe a fall as a positive
   magnitude ("falls by 1.4–2.6") rather than a double negative.
 - Ticks must not repeat after rounding: when a scale's `ticks()` gives
   halves but the format shows integers, filter to integers. Rounding keys

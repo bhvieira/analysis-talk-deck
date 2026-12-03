@@ -81,8 +81,8 @@ These came from mistakes; the reasons matter more than the rules.
 - **Numbers come from data, never from the keyboard.** A typed number goes
   stale the next time the analysis reruns, and then the slide, the notes and
   the handout disagree. Read every value from `res`; format it with `num`,
-  `signed`, `pct`, `ci` and `span` from `src/data.js` (true minus signs, no
-  "−0.0"); quote the handout's numbers from `npm run notes`.
+  `signed`, `pct`, `money`, `ci` and `span` from `src/data.js` (true minus
+  signs, no "−0.0"); quote the handout's numbers from `npm run notes`.
 - **Claims follow the intervals.** A title that says "B is higher" must be
   computed from the interval excluding zero, with a neutral fallback. Name the
   metric and coordinate system a number lives in: the same quantity can
