@@ -85,6 +85,10 @@ These came from mistakes; the reasons matter more than the rules.
   the handout disagree. Read every value from `res`; format it with `num`,
   `signed`, `pct`, `money`, `ci` and `span` from `src/data.js` (true minus
   signs, no "−0.0"); quote the handout's numbers from `npm run notes`.
+  Arithmetic that only rearranges exported values for display (a total, a
+  count, a range, the gap between two numbers on screen) may happen in the
+  exporter or a slide. A new estimate, interval, test or fit may not: it
+  belongs in the analysis.
 - **Claims follow the intervals.** A title that says "B is higher" must be
   computed from the interval excluding zero, with a neutral fallback. Name the
   metric and coordinate system a number lives in: the same quantity can
@@ -100,9 +104,10 @@ These came from mistakes; the reasons matter more than the rules.
   then export and plot it. If the user redefines it midway, say so in the
   specification rather than rewriting history. If the repository has no
   specification document, ask where to keep one. If the analysis lives
-  elsewhere or you can't run it, write the specification for whoever owns it
-  and leave the slide out until the results exist; never compute the result
-  in the deck or the exporter instead.
+  elsewhere, or you may not edit or run it, write the specification in the
+  deck's README under "Requested analyses", tell the user, and leave the
+  slide out until the results exist; never compute the result in the deck or
+  the exporter instead.
 - **When a result changes the story, change every place that tells it.** The
   headline slide, the conclusion slide, earlier slides' "the next slide shows"
   notes, the backups and the handout. Search for the old claim.

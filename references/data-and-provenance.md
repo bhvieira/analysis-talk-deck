@@ -30,7 +30,10 @@ other JSON the slides import), plus `data/source-manifest.json`.
   precision shown, record it in the manifest's `discrepancies` and say which
   one the slide uses.
 - Do not fit models or redefine statistics in the exporter: compute new
-  results in the analysis code, then export them.
+  results in the analysis code, then export them. Arithmetic that only
+  rearranges exported values for display (totals across groups, counts left
+  out of a table, the range of a series) is fine here; write each such step
+  in `extraction_notes`.
 - If an export needs heavy computation (model draws on a GPU), cache it
   under `.cache/` keyed by its parameters, and keep anything with identifiers
   there too, never in `data/`.
@@ -116,8 +119,9 @@ a different set of bins), update the
 specification to say what changed and why, remove the superseded outputs, and
 keep only the current version on the slides.
 
-If the analysis is not in this repository, or you can't run it (a
-collaborator's results, a pipeline whose data or environment you don't
-have), stop after step 1: write the specification for whoever owns the
-analysis, and leave the slide out until its results exist. Never compute the
-result in the deck or the exporter instead.
+If the analysis is not in this repository, or you may not edit or run it (a
+collaborator's results, a folder you were told to leave unchanged, a
+pipeline whose data or environment you don't have), stop after step 1:
+write the specification in the deck's README under a "Requested analyses"
+heading, tell the user, and leave the slide out until its results exist.
+Never compute the result in the deck or the exporter instead.
