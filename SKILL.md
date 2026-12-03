@@ -20,6 +20,11 @@ Read the reference that fits the task before writing code:
 | The exporter, the manifest, data about individual people, post hoc analyses | `references/data-and-provenance.md` |
 | Cues, speaker notes, the handout, keeping text in sync | `references/notes-and-handout.md` |
 
+For figures on slides, `references/figures.md` takes precedence over general
+charting guidance from other skills: a talk is driven by the presenter, so it
+has no hover or tooltips, it keeps one light theme, and a value label may
+take its group's colour when it is 24 px or larger.
+
 ## Start a new deck
 
 1. **Settle the brief.** Audience, length, the analysis's results folder, the

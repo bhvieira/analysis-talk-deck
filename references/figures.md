@@ -2,6 +2,10 @@
 
 Each rule below fixed a figure that confused an audience or the presenter.
 The helpers in `src/figures.js` already implement the mechanical parts.
+Where general charting guidance disagrees (hover, tooltips, dark mode, text
+in text colours only), these rules win for slides: nobody hovers over a
+projected slide, and a value label at 24 px or larger may take its group's
+colour, since every group colour has 3:1 contrast on the background.
 
 ## Contents
 
